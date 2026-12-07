@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cplmix11fo4tn"]
+
+[ext_resource type="Script" uid="uid://c6aao053b7kw" path="res://scripts/hud.gd" id="1_ckdgn"]
+
+[node name="HUD" type="CanvasLayer" unique_id=481073758]
+script = ExtResource("1_ckdgn")
+
+[node name="BottomPanel" type="PanelContainer" parent="." unique_id=1720155407]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MainRow" type="HBoxContainer" parent="BottomPanel" unique_id=1832872417]
+layout_mode = 2
+
+[node name="Status" type="VBoxContainer" parent="BottomPanel/MainRow" unique_id=1016166417]
+layout_mode = 2
+
+[node name="HealthLabel" type="Label" parent="BottomPanel/MainRow/Status" unique_id=426181368]
+layout_mode = 2
+
+[node name="BiomassLabel" type="Label" parent="BottomPanel/MainRow/Status" unique_id=1135555632]
+layout_mode = 2
+
+[node name="ActionsLabel" type="Label" parent="BottomPanel/MainRow/Status" unique_id=380898137]
+layout_mode = 2
+
+[node name="ModeLabel" type="Label" parent="BottomPanel/MainRow/Status" unique_id=1486353578]
+layout_mode = 2
+
+[node name="ButtonGrid" type="GridContainer" parent="BottomPanel/MainRow" unique_id=2059160561]
+layout_mode = 2
+columns = 2
+
+[node name="MoveButton" type="Button" parent="BottomPanel/MainRow/ButtonGrid" unique_id=756567958]
+layout_mode = 2
+
+[node name="AttackButton" type="Button" parent="BottomPanel/MainRow/ButtonGrid" unique_id=731112040]
+layout_mode = 2
+
+[node name="HealButton" type="Button" parent="BottomPanel/MainRow/ButtonGrid" unique_id=291087523]
+layout_mode = 2
+
+[node name="MutateButton" type="Button" parent="BottomPanel/MainRow/ButtonGrid" unique_id=1662685191]
+layout_mode = 2

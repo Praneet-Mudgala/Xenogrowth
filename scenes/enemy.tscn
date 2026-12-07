@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://baww0q81ma3jo"]
+
+[ext_resource type="Script" uid="uid://8w836j4o18im" path="res://scripts/enemy.gd" id="1_ipns3"]
+[ext_resource type="Texture2D" uid="uid://dfdwtbfrtkn8r" path="res://assets/enemy damage1.png" id="2_8qclf"]
+[ext_resource type="Texture2D" uid="uid://b5kbuvh5n18md" path="res://assets/enemy damage2.png" id="3_w8i8w"]
+[ext_resource type="Texture2D" uid="uid://ign8ml6ujcle" path="res://assets/enemy idle1.png" id="4_otmr2"]
+[ext_resource type="Texture2D" uid="uid://cq00746lo8nlm" path="res://assets/enemy idle2.png" id="5_wtq4b"]
+[ext_resource type="Texture2D" uid="uid://bumthtlec6cll" path="res://assets/enemy idle3.png" id="6_j0cyh"]
+[ext_resource type="Texture2D" uid="uid://j23qfivptivv" path="res://assets/enemy walk1.png" id="7_g0wcc"]
+[ext_resource type="Texture2D" uid="uid://fq2q5k15yxww" path="res://assets/enemy walk2.png" id="8_s1ycm"]
+[ext_resource type="Texture2D" uid="uid://3gwtm2urb5ej" path="res://assets/enemy attack1.png" id="9_shcg2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8tegq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_8qclf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_w8i8w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_8qclf")
+}],
+"loop": 0,
+"name": &"Damage",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_otmr2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_wtq4b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_j0cyh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_wtq4b")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_g0wcc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_s1ycm")
+}],
+"loop": 1,
+"name": &"Walk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_shcg2")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8wotf"]
+size = Vector2(6, 5)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=2046770345]
+script = ExtResource("1_ipns3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=745712932]
+sprite_frames = SubResource("SpriteFrames_8tegq")
+animation = &"Damage"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=513116063]
+shape = SubResource("RectangleShape2D_8wotf")
+
+[node name="HealthLabel" type="Label" parent="." unique_id=563358830]
+offset_left = -4.0
+offset_top = -22.0
+offset_right = 4.0
+offset_bottom = -14.0
+theme_override_font_sizes/font_size = 5
+text = "2/2"
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
