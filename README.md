@@ -52,7 +52,7 @@ randomly and created.
 
 ## How to play
 
-Press this link to play in your browser:
+Press this link to play in your browser: https://praneet-mudgala.github.io/Xenogrowth/
 Enjoy!
 
 ### Accessing the source code
@@ -62,4 +62,10 @@ If you want to access the source code or run the game locally:
 2. Import the project.godot file into Godot 4.7.2
 Enjoy!
 
-
+# For reviewers:
+Currently, the game just continues infinitely with the same enemies. I didn't have time to add any of the fun mechanics...
+Controls:
+Mouse to select one of the buttons
+WASD to turn in move/attack mode
+ENTER to confirm a choice
+ESC to exit move/attack mode
